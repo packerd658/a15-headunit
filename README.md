@@ -86,8 +86,8 @@ the car's Bluetooth if it has it. The microphone for calls and "Hey Google" is t
 
 ## Install
 
-1. Download the APK from this repo's Releases on the A15 and install it (allow installs from your
-   browser when asked).
+1. On the A15, open [`apk/A15-HeadUnit.apk`](apk/A15-HeadUnit.apk) in this repo, tap **Download raw file**
+   (the download arrow), and open it. Allow installs from your browser when asked.
 2. Open the app and go through its setup wizard (permissions and a video test).
 3. Go to **Settings → Connection mode** and tick what you'll use: **WiFi** for wireless, **USB**
    for the Carsifi or a cable.

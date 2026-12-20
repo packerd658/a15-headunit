@@ -7,6 +7,8 @@
         rikka.shizuku.provider, rikka.shizuku.api, rikka.shizuku.shared, rikka.shizuku.aidl, com.topjohnwu.superuser" />
 
     <queries>
+        <!-- The Car Head Unit dashboard, opened by the start screen's Dashboard button. -->
+        <package android:name="com.headunit.app" />
         <package android:name="com.xygala.bluetooth" />
         <package android:name="com.hzbhd.service.bluetooth" />
         <package android:name="moe.shizuku.privileged.api" />
@@ -256,9 +258,9 @@
             </intent-filter>
         </activity>
 
-        <!-- ATS rig build: the home app opens the rig start screen instead of the stock home. -->
+        <!-- Car build: the home app opens the car start screen instead of the stock home. -->
         <activity
-            android:name=".rig.RigHomeActivity"
+            android:name=".carhome.CarHomeActivity"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode"
             android:exported="false"
             android:launchMode="singleTask"
@@ -267,7 +269,7 @@
 
         <activity-alias
             android:name=".CarLauncherAlias"
-            android:targetActivity=".rig.RigHomeActivity"
+            android:targetActivity=".carhome.CarHomeActivity"
             android:enabled="false"
             android:exported="true">
             <intent-filter>

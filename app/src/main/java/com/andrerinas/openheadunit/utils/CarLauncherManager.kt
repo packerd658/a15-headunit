@@ -91,7 +91,7 @@ object CarLauncherManager {
     }
 
     /**
-     * The intent that shows this app's home: the ATS start screen when this app is the phone's home
+     * The intent that shows this app's home: the car start screen when this app is the phone's home
      * app, otherwise the stock main screen with [launchSource] for its own auto-connect handling.
      *
      * The home case names no component on purpose. Android then reuses the one home task instead of

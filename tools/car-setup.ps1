@@ -1,10 +1,10 @@
-# One-time setup of a phone (e.g. a Pixel 4 XL) as the ATS rig head unit, over adb.
+# One-time setup of a phone (e.g. a Galaxy A15 5G) as a car head unit, over adb.
 #
-#   .\tools\rig-setup.ps1 -Apk <path to APK> [-Serial <adb serial>] [-Adb <path to adb.exe>]
+#   .\tools\car-setup.ps1 -Apk <path to APK> [-Serial <adb serial>] [-Adb <path to adb.exe>]
 #
 # 1. Installs the head unit APK.
 # 2. Opens it once (this build turns on its car-launcher mode by default) and makes it the
-#    home app, so the ATS start screen is what the phone shows after every boot and Home press.
+#    home app, so the car start screen is what the phone shows after every boot and Home press.
 #    The first time, the app's setup wizard opens on the phone: go through it there.
 # 3. Keeps the screen on while the phone is charging.
 # 4. Turns off the swipe lock screen, so a reboot goes straight to the head unit.

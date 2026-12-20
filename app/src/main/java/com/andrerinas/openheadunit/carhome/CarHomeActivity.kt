@@ -294,7 +294,7 @@ class CarHomeActivity : AppCompatActivity() {
         return dirs[((b + 22.5f) / 45f).toInt() % 8]
     }
 
-    /** Opens the Car Head Unit dashboard app (github.com/packerd658/potential-garbanzo, car-headunit). */
+    /** Opens the Car Head Unit dashboard app, built from this repo's dashboard/ folder. */
     private fun openDashboard() {
         val launch = packageManager.getLaunchIntentForPackage(DASHBOARD_PACKAGE)
         if (launch != null) startActivity(launch)

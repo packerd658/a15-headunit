@@ -16,11 +16,25 @@ setting and option, is in [UPSTREAM-README.md](UPSTREAM-README.md).
   from the A15's GPS. It's what the A15 shows when no phone is connected.
 - **Head unit defaults:** it opens on boot, it's the phone's home app, and it uses landscape (see
   [Start on boot](#start-on-boot-and-fit-the-screen)).
-- **Dashboard button:** opens the [Car Head Unit dashboard](https://github.com/packerd658/potential-garbanzo/tree/claude/busy-brahmagupta-yr0j8n/car-headunit)
-  (map, music, big shortcut tiles) if it's installed.
+- **Dashboard button:** opens the [Car Head Unit dashboard](#the-dashboard-app) (map, music, big
+  shortcut tiles) if it's installed.
 
 It uses the same Android package name as Open Headunit and ats-headunit, so only one of the three
 can be installed on a phone at a time.
+
+## The dashboard app
+
+The [`dashboard/`](dashboard) folder holds a second, separate app for when you're driving
+without Android Auto: a live map with your speed, music controls with album art, and big tiles
+for Maps, Phone, Messages, Go home and the Assistant. Its **Android Auto** tile opens this head
+unit app, and the start screen's **Dashboard** button opens it.
+
+![Dashboard app](dashboard/app/src/test/snapshots/images/com.headunit.app_PreviewTest_driving.png)
+
+*Rendered preview with sample data. The map area is a drawn stand-in.*
+
+Install it from [`apk/CarHeadUnit.apk`](apk/CarHeadUnit.apk). Its setup, the hardware list and the
+sound options are in [dashboard/README.md](dashboard/README.md).
 
 ## How it fits together
 
@@ -198,6 +212,8 @@ To undo: **Settings → Apps → Choose default apps → Home app**, and pick On
 More troubleshooting is in the [upstream wiki](https://github.com/andreknieriem/open-headunit/wiki).
 
 ## Build
+
+The head unit app (the dashboard app has its own steps in [dashboard/README.md](dashboard/README.md)):
 
 ```
 # local.properties

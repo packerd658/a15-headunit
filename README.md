@@ -128,6 +128,13 @@ When no phone is connected, the A15 shows its own start screen. It's the home ap
 you see after boot and whenever you press Home. Android Auto opens over it as soon as a phone
 connects.
 
+![Start screen waiting for the phone](docs/car-start-waiting.png)
+
+![Start screen with Android Auto running and GPS speed](docs/car-start-connected.png)
+
+*Rendered previews of the real layout at the A15's screen size, with sample data. They aren't
+screenshots from a phone.*
+
 - **Clock and date.**
 - **Connection status** from the head unit: waiting for your phone, a USB device or Carsifi
   plugged in, each connecting step, and "Android Auto is running". The big button becomes

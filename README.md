@@ -94,22 +94,51 @@ car's speakers. Phone calls stay on your phone (the Pixel), and the A15's microp
 | **An AUX input** | An AUX cable from the A15's 3.5 mm headphone jack. |
 | **Neither** | A Bluetooth FM transmitter in the 12 V socket. Pair the A15 with it and tune the radio to its station. |
 
-### Bluetooth to the car stereo (example: Ram truck with Uconnect)
+### Bluetooth to the car stereo
 
-1. With the truck on, open **Phone** (or **Settings → Bluetooth**) on the Uconnect screen and
-   choose **Pair Device**.
-2. On the A15, open **Settings → Connections → Bluetooth**, pick the Uconnect, and confirm the code on
-   both screens.
-3. On the Uconnect, pick the A15 as the audio source: **Media → Source → Bluetooth**.
-4. Optional: in the [dashboard app](#the-dashboard-app)'s Settings, tap **Choose car Bluetooth
-   devices** and pick the Uconnect. Then the dashboard opens by itself when the truck connects.
-   This also needs **Display over other apps**, in the same Settings screen.
+**First, check that the car plays music over Bluetooth.** Some older cars only use Bluetooth for
+phone calls. Look for an audio source called **Bluetooth**, **BT Audio** or **Bluetooth Audio** on
+the stereo's Source, Media or Audio screen. If there isn't one, use an FM transmitter or AUX instead.
 
-**Phone calls:** calls ring on the Pixel, not the A15. To hear calls through the truck too, pair
-the Pixel with the Uconnect as well:
+**Pairing works the same way in every car:**
 
-- **If the stereo keeps both phones connected at once** (one for calls, one for audio), you're set.
-  Calls go through the Pixel, and music and directions go through the A15.
+1. Park with the car on. Open the stereo's Bluetooth pairing screen (menu paths for common brands
+   are below).
+2. On the A15, open **Settings → Connections → Bluetooth** and tap the car's name when it appears.
+3. Confirm that the code matches on both screens. If the car asks, allow it to use the A15 for
+   **media/audio**.
+4. On the stereo, switch the audio source to **Bluetooth**.
+5. Optional: in the [dashboard app](#the-dashboard-app)'s Settings, tap **Choose car Bluetooth
+   devices** and pick the car. Then the dashboard opens by itself when the car connects. This also
+   needs **Display over other apps**, in the same Settings screen.
+
+**Where to find pairing on common brands.** Menus change between model years, so treat these as
+a starting point:
+
+| Brand (system) | Where pairing usually is |
+|---|---|
+| **Ram, Dodge, Jeep, Chrysler** (Uconnect) | **Phone → Settings → Paired Phones and Audio Devices → Add Device**, or **Settings → Bluetooth** |
+| **Toyota, Lexus** (Entune / Audio Multimedia) | **Setup → Bluetooth → Add New Device**, or press the **Setup** button, then **Bluetooth** |
+| **Hyundai, Genesis** | **Setup → Bluetooth → Add New**, or press the **phone button** on the steering wheel when nothing is paired yet |
+| **Kia** (UVO) | **Setup → Bluetooth → Bluetooth Connections → Add New** |
+| **Honda, Acura** | **Settings → Phone → Bluetooth Device List → Add Bluetooth Device** (on older models: **Phone → Phone Setup**) |
+| **Ford, Lincoln** (SYNC) | **Settings → Bluetooth → Add Device**, or on older SYNC: **Phone → Add Phone** |
+| **Chevrolet, GMC, Buick** | **Phone → Pair Device**, or **Settings → Bluetooth → Pair New Device** |
+| **Nissan, Infiniti** | **Settings → Bluetooth → Add New Device**, or **Phone → Connect Phone** |
+| **Subaru** (Starlink) | **Settings → Phone → Bluetooth → Add Device** |
+| **Mazda** (Connect) | **Settings → Devices → Bluetooth → Add Device** |
+| **Volkswagen** | **Phone → Find Phone / Pair New Phone** |
+
+If you can't find it, many cars also start pairing when you press the **phone button** on the
+steering wheel and say **"Pair phone"**. The car's manual has the exact steps under *Bluetooth*.
+
+**Phone calls:** calls ring on the Pixel, not the A15. To hear calls through the car too, pair the
+Pixel with the car as well:
+
+- **If the car keeps both phones connected at once,** you're set. Calls go through the Pixel, and
+  music and directions go through the A15. Many newer cars let you set each device to *phone only*
+  or *audio only* in their Bluetooth device list. If yours does, set the A15 to audio and the Pixel
+  to phone.
 - **If it keeps only one connected,** connect just the A15. Calls then ring on the Pixel's own
   speaker, so answer on speakerphone.
 

@@ -84,9 +84,43 @@ Galaxy A15 running this app = the "car screen"
 
 ## Sound
 
-Android Auto's sound (music, directions, calls) comes out of the **A15**. Get it to the car's
-speakers with the A15's **3.5 mm headphone jack** and an AUX cable, a Bluetooth FM transmitter, or
-the car's Bluetooth if it has it. The microphone for calls and "Hey Google" is the A15's too.
+Android Auto's music and directions come out of the **A15**, so the A15 is what needs to reach the
+car's speakers. Phone calls stay on your phone (the Pixel), and the A15's microphone is used for
+"Hey Google".
+
+| Your car has | Use |
+|---|---|
+| **Bluetooth** | Pair the A15 with the car stereo. See below. |
+| **An AUX input** | An AUX cable from the A15's 3.5 mm headphone jack. |
+| **Neither** | A Bluetooth FM transmitter in the 12 V socket. Pair the A15 with it and tune the radio to its station. |
+
+### Bluetooth to the car stereo (example: Ram truck with Uconnect)
+
+1. With the truck on, open **Phone** (or **Settings → Bluetooth**) on the Uconnect screen and
+   choose **Pair Device**.
+2. On the A15, open **Settings → Connections → Bluetooth**, pick the Uconnect, and confirm the code on
+   both screens.
+3. On the Uconnect, pick the A15 as the audio source: **Media → Source → Bluetooth**.
+4. Optional: in the [dashboard app](#the-dashboard-app)'s Settings, tap **Choose car Bluetooth
+   devices** and pick the Uconnect. Then the dashboard opens by itself when the truck connects.
+   This also needs **Display over other apps**, in the same Settings screen.
+
+**Phone calls:** calls ring on the Pixel, not the A15. To hear calls through the truck too, pair
+the Pixel with the Uconnect as well:
+
+- **If the stereo keeps both phones connected at once** (one for calls, one for audio), you're set.
+  Calls go through the Pixel, and music and directions go through the A15.
+- **If it keeps only one connected,** connect just the A15. Calls then ring on the Pixel's own
+  speaker, so answer on speakerphone.
+
+After pairing both, test one call. Check that the music comes back through the A15 when it ends.
+
+```
+Car charger ──► USB-C hub ◄── Carsifi ◄··(Bluetooth + Wi-Fi)··► Pixel 9
+                    │
+                    ▼
+                  A15 ··(Bluetooth audio)··► car stereo ──► speakers
+```
 
 ## What you need
 

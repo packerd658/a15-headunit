@@ -1,7 +1,8 @@
 # Raspberry Pi 4 as the head unit
 
 The same two apps as the A15 (the **A15 Head Unit** app and the **dashboard**) should run on a
-**Raspberry Pi 4 with Android**. This page sets one up with a 10" HDMI touchscreen. You can keep
+**Raspberry Pi 4 with Android**. This page sets one up with the **52Pi 7" HDMI touchscreen**
+(1024×600 IPS) in a 3D-printed case. You can keep
 using the A15 in the car while you build it. Every connection method, setting and Bluetooth step
 in the [main README](../README.md) works the same way on the Pi, except where this page says
 otherwise.
@@ -36,13 +37,69 @@ installed from APK files.
 | Part | Notes |
 |---|---|
 | **Raspberry Pi 4** | Yours has 8 GB, which is plenty. 2 GB is the build's minimum. |
-| **SunFounder 10" HDMI touchscreen** | HDMI for the picture, plus a USB cable from the screen to the Pi for touch. Power the screen the way its manual says. |
+| **52Pi 7" capacitive touchscreen** (1024×600 IPS, $59.99 at [Micro Center](https://www.microcenter.com/product/688945/52pi-7-inch-capacitive-touch-screen-with-mount-hole-for-raspberry-pi)) | HDMI for the picture, and one USB cable from the screen's USB-C port to the Pi for power and touch. Comes with a full-size HDMI cable and a micro-HDMI adapter for the Pi 4. See [The screen](#the-screen). |
 | **microSD card, 32 GB or larger** | A *high endurance* card handles power cuts and heat better. Booting from a USB SSD is even more robust (see the build's FAQ). |
-| **Power: 5 V, 3 A or more** | From the car, use a 12 V → 5 V converter rated 3–5 A with a USB-C plug, or a good USB-C car charger. A weak supply causes crashes and SD card damage. |
+| **Power: 5.1 V, 3 A or more** | From the car, use a 12 V → 5 V converter rated 3–5 A with a USB-C plug, or a good USB-C car charger. The screen runs off the Pi, so everything shares this supply. A weak supply causes crashes and SD card damage. |
 | **USB GPS receiver** | For the speed, the dashboard's map and the driving card. U-Blox 7 based ones are listed as working. |
 | **USB microphone** | For "Hey Google" in Android Auto. The Pi has none built in. |
 | **DS3231 RTC module** (optional) | Keeps the clock right when the Pi isn't online. Plugs onto the GPIO pins. |
 | **Carsifi** (optional) | Plugs straight into a Pi USB-A port. No hub needed. |
+
+## The screen
+
+The **52Pi 7" capacitive touchscreen** suits this build:
+
+- **HDMI** for the picture, and **one USB cable** for both its power and touch, so the Pi powers it.
+- **The Pi mounts on its back** using the screen's mounting holes, which keeps the case compact.
+- **1024×600 IPS** panel, so it stays readable from the driver's seat at an angle.
+- LineageOS 24.0 lists **USB touchscreens** as working, so touch needs no driver.
+
+Retailer listings describe power and touch going through the screen's USB-C port. Check the
+manual in the box: if your unit has separate power and touch ports, plug both into the Pi's USB
+ports.
+
+### Wiring
+
+```
+                   ┌────────── 52Pi 7" screen ──────────┐
+                   │  HDMI in            USB-C          │
+                   └────┬──────────────────┬────────────┘
+       HDMI cable +     │                  │  USB-C to USB-A cable
+  micro-HDMI adapter    │                  │  (power + touch)
+                   ┌────┴──────────────────┴────────────┐
+                   │  HDMI 0             USB port        │
+                   │         Raspberry Pi 4              │
+                   │  USB-C power in     other USB ports │
+                   └────┬──────────────────┬────────────┘
+                        │                  └─ Carsifi, GPS, microphone
+              5.1 V 3 A supply from the car
+```
+
+1. **HDMI:** the screen's HDMI cable, with the included micro-HDMI adapter, into the Pi's
+   **HDMI 0** port (the micro-HDMI port next to the USB-C power port).
+2. **Power and touch:** the screen's USB-C cable into any of the Pi's USB ports. The other three
+   are left for the Carsifi, the GPS and the microphone.
+3. **Pi power:** the 5.1 V 3 A supply into the Pi's USB-C port.
+
+**Power budget:** the Pi 4's USB ports share about 1.2 A in total. A 7" screen draws only a few
+watts (Waveshare rates a similar 7" panel at 2.5 W), so the screen, Carsifi, GPS and microphone
+should fit. If the screen flickers or the Pi shows a lightning-bolt icon, the supply is too weak:
+use a stronger one before adding anything else.
+
+### Designing the case
+
+- **Screen size:** about **165 × 100 × 8 mm** according to a retailer listing. Measure your unit
+  with calipers before you print, including the screen's mounting-hole positions.
+- **Pi 4:** 85 × 56 mm board, mounted on the screen's back with standoffs. Its mounting holes are
+  58 × 49 mm apart (M2.5 screws).
+- **Openings to leave:** the HDMI cable and adapter, the USB-C power lead, at least two USB ports
+  (Carsifi, GPS) and the microSD slot so you can swap cards without opening the case.
+- **Airflow:** the Pi 4 gets hot in a car, especially in summer. Leave vents over the CPU or fit a
+  small heatsink and fan. Behind a windshield, a closed black case can get hot enough to throttle
+  or shut down the Pi.
+- **GPS:** put the GPS receiver where it can see the sky, not buried behind metal.
+- **Mounting:** a standard 1/4-20 tripod nut or the mount from a dash phone holder works well
+  printed into the back.
 
 ## Install Android
 
@@ -52,11 +109,9 @@ installed from APK files.
    (*Choose OS → Use custom*) or balenaEtcher.
 3. **Set the screen resolution before the first boot.** The build uses 1920×1080 on HDMI by
    default. With the card still in the computer, open its boot partition and either:
-   - edit `resolution.txt` to your screen's resolution (SunFounder's 10" screens are usually
-     **1280x800**; check yours), or
+   - edit `resolution.txt` to the 52Pi screen's resolution, **1024x600**, or
    - delete `resolution.txt`, so the Pi uses the screen's own preferred resolution.
-4. Plug the screen's HDMI cable into the Pi's **HDMI 0** port (the micro-HDMI next to the USB-C
-   power port), and its touch USB cable into any USB port. Then insert the card and power on.
+4. Connect the screen (see [Wiring](#wiring)), insert the card and power on.
 5. Go through Android's first-time setup.
 
 If you only see a rainbow screen, the resolution is the problem. Go back to step 3.
@@ -133,7 +188,7 @@ None of these have been tried with this setup yet.
 
 | | Galaxy A15 | Raspberry Pi 4 |
 |---|---|---|
-| Screen | 6.5" | 10" |
+| Screen | 6.5" | 7" (52Pi, 1024×600) |
 | Carsifi or cable | Needs a powered USB-C hub | Plugs straight into a USB-A port |
 | Power cut when the truck turns off | Fine, it has a battery | Can corrupt the SD card; see above |
 | GPS and microphone | Built in | USB add-ons |

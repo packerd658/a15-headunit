@@ -88,9 +88,12 @@ use a stronger one before adding anything else.
 
 ### Designing the case
 
+A ready-made printable case is in [case/](../case/README.md). The notes below explain what it
+was designed around, if you want to change it or make your own.
+
 - **Screen size:** about **165 × 100 × 8 mm** according to a retailer listing. Measure your unit
   with calipers before you print, including the screen's mounting-hole positions.
-- **Pi 4:** 85 × 56 mm board, mounted on the screen's back with standoffs. Its mounting holes are
+- **Pi 4:** 85 × 56 mm board, mounted on standoffs on the case's back panel. Its mounting holes are
   58 × 49 mm apart (M2.5 screws).
 - **Openings to leave:** the HDMI cable and adapter, the USB-C power lead, at least two USB ports
   (Carsifi, GPS) and the microSD slot so you can swap cards without opening the case.

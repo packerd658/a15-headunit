@@ -6,7 +6,8 @@ connect them **wirelessly**, through a **Carsifi adapter**, or with a **USB cabl
 
 **Raspberry Pi 4:** the same apps should also run on a Pi 4 with Android and a 7" HDMI touchscreen (not
 tested yet). See
-[docs/raspberry-pi-4.md](docs/raspberry-pi-4.md).
+[docs/raspberry-pi-4.md](docs/raspberry-pi-4.md). A printable case for the Pi and screen is in
+[case/](case/README.md).
 
 This repo is a copy of [ats-headunit](https://github.com/packerd658/ats-headunit) with the
 American Truck Simulator parts taken out. ats-headunit is a copy of

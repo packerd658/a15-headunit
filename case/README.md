@@ -112,7 +112,8 @@ The bed must fit about 180 × 115 mm. The shell takes a few hours to print.
    of the case. On most fans the air comes out of the side with the sticker and the motor struts,
    so the sticker faces the wall. Screw it on from outside: the screw heads sit in the
    counterbores. Plug its red wire into the Pi's GPIO **pin 4 (5 V)** and black into **pin 6
-   (ground)**: the two outer pins at the power-socket end of the header. The fan then runs whenever
+   (ground)**: in the row along the board's edge, the 2nd and 3rd pins from the end away from the
+   USB ports. The fan then runs whenever
    the Pi is on.
 4. **Cables:** plug in the HDMI cable, the screen's USB power/touch lead, and your USB devices
    (Carsifi, GPS, mic). Route the car power lead and anything that goes outside through the two

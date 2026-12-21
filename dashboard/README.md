@@ -29,17 +29,19 @@ Music, Phone, Messages, Go home and the Assistant.
 Hold any tile to change which app it opens, for example Waze or Spotify.
 Tap the speed to switch between MPH and KM/H.
 
-## Android Auto from your Pixel (or any Android phone)
+## Android Auto from your everyday phone
 
 The A15 can show **Android Auto** from your everyday phone. That gives you Google Maps,
-Spotify, calls and messages from your Pixel on the A15's screen. The **A15 Head Unit** app,
+Spotify, calls and messages from your phone on the A15's screen. The **A15 Head Unit** app,
 at the top of this repository, handles that part. The dashboard's *Android Auto* tile opens it.
 If it isn't installed, the tile opens the Play Store page for Open Headunit, the app A15 Head Unit
 is built from.
 
 **Set up (on the A15):**
 1. Install A15 Head Unit from [`apk/A15-HeadUnit.apk`](../apk/A15-HeadUnit.apk). Its setup and the
-   ways to connect your Pixel (wireless, Carsifi, USB cable) are in the [main README](../README.md).
+   ways to connect your phone (wireless, Carsifi, USB cable) are in the [main README](../README.md).
+   Where to find Bluetooth and Android Auto settings on Samsung, Pixel, Motorola, OnePlus, Xiaomi
+   and other brands is in its [Your everyday phone](../README.md#your-everyday-phone) section.
 2. Optional: in the dashboard's Settings, turn on **Open Android Auto instead of this dashboard**.
    Then the A15 goes straight to Android Auto when the car connects.
 
@@ -96,22 +98,24 @@ a starting point:
 If you can't find it, many cars also start pairing when you press the **phone button** on the
 steering wheel and say **"Pair phone"**. The car's manual has the exact steps under *Bluetooth*.
 
-**Phone calls:** if your everyday phone is a different phone (like a Pixel), calls ring on it, not the A15. To hear calls through the car too, pair the
-Pixel with the car as well:
+**Phone calls:** if your everyday phone is a different phone, calls ring on it, not the A15. To
+hear calls through the car too, pair your phone with the car as well (steps for each phone brand
+are in the main README's
+[Connect your phone to the car](../README.md#connect-your-phone-to-the-car)):
 
-- **If the car keeps both phones connected at once,** you're set. Calls go through the Pixel, and
+- **If the car keeps both phones connected at once,** you're set. Calls go through your phone, and
   music and directions go through the A15. Many newer cars let you set each device to *phone only*
-  or *audio only* in their Bluetooth device list. If yours does, set the A15 to audio and the Pixel
-  to phone.
-- **If it keeps only one connected,** connect just the A15. Calls then ring on the Pixel's own
+  or *audio only* in their Bluetooth device list. If yours does, set the A15 to audio and your
+  phone to phone.
+- **If it keeps only one connected,** connect just the A15. Calls then ring on your phone's own
   speaker, so answer on speakerphone.
 
 After pairing both, test one call. Check that the music comes back through the A15 when it ends.
 
-With Android Auto from the Pixel (see the [main README](../README.md)):
+With Android Auto from your phone (see the [main README](../README.md)):
 
 ```
-Car charger ──► USB-C hub ◄── Carsifi ◄··(Bluetooth + Wi-Fi)··► Pixel 9
+Car charger ──► USB-C hub ◄── Carsifi ◄··(Bluetooth + Wi-Fi)··► your phone
                     │
                     ▼
                   A15 ··(Bluetooth audio)··► car stereo ──► speakers
@@ -145,7 +149,7 @@ that never had it, because the car's own screen has to run Android Auto.
   This app is the replacement for that car.
 - **With this setup, the Carsifi can be useful:** plug it into the A15 through a powered USB-C hub
   (see the [main README](../README.md)). The A15 becomes the "car" that the Carsifi connects your
-  Pixel to. That's the same setup that works on the Pixel 4 XL in ats-headunit.
+  phone to. That's the same setup that works on the Pixel 4 XL in ats-headunit.
 - **If the phone connects to the Carsifi over Bluetooth**, this app treats that as "in the car"
   and opens itself. That is because "carsifi" is in the device-name list. You can remove the word
   in Settings if you don't want that.

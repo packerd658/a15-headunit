@@ -41,7 +41,7 @@ sound options are in [dashboard/README.md](dashboard/README.md).
 **Wireless (no adapter):**
 
 ```
-Pixel 9 (phone, Android Auto)
+Your phone (Android Auto)
    │  Bluetooth + Wi-Fi Direct
    ▼
 Galaxy A15 running this app = the "car screen"
@@ -50,7 +50,7 @@ Galaxy A15 running this app = the "car screen"
 **Wireless (Carsifi):**
 
 ```
-Pixel 9 (phone, Android Auto)
+Your phone (Android Auto)
    │  Bluetooth + Wi-Fi
    ▼
 Carsifi wireless Android Auto adapter
@@ -65,7 +65,7 @@ Galaxy A15 running this app = the "car screen"
 **Wired (USB cable):**
 
 ```
-Pixel 9 (phone, Android Auto)
+Your phone (Android Auto)
    │  USB-A to USB-C cable
    ▼
 Powered USB-C OTG hub  ◄── car charger
@@ -78,14 +78,14 @@ Galaxy A15 running this app = the "car screen"
 |---|---|---|---|
 | Extra hardware | None | Carsifi + powered hub | Cable + powered hub |
 | A15 charges while connected | Yes, straight from the car charger | Yes, through the hub | Yes, through the hub |
-| Pixel charges | No | No | Yes, slowly, from the hub |
+| Your phone charges | No | No | Yes, slowly, from the hub |
 | Plug in each time | No | No | Yes |
 | Reliability | Good, depends on the phone's Android Auto version | Best wireless option (upstream says so) | Best |
 
 ## Sound
 
 Android Auto's music and directions come out of the **A15**, so the A15 is what needs to reach the
-car's speakers. Phone calls stay on your phone (the Pixel), and the A15's microphone is used for
+car's speakers. Phone calls stay on your everyday phone, and the A15's microphone is used for
 "Hey Google".
 
 | Your car has | Use |
@@ -132,20 +132,21 @@ a starting point:
 If you can't find it, many cars also start pairing when you press the **phone button** on the
 steering wheel and say **"Pair phone"**. The car's manual has the exact steps under *Bluetooth*.
 
-**Phone calls:** calls ring on the Pixel, not the A15. To hear calls through the car too, pair the
-Pixel with the car as well:
+**Phone calls:** calls ring on your everyday phone, not the A15. To hear calls through the car
+too, pair your phone with the car as well (steps in
+[Connect your phone to the car](#connect-your-phone-to-the-car)):
 
-- **If the car keeps both phones connected at once,** you're set. Calls go through the Pixel, and
+- **If the car keeps both phones connected at once,** you're set. Calls go through your phone, and
   music and directions go through the A15. Many newer cars let you set each device to *phone only*
-  or *audio only* in their Bluetooth device list. If yours does, set the A15 to audio and the Pixel
-  to phone.
-- **If it keeps only one connected,** connect just the A15. Calls then ring on the Pixel's own
+  or *audio only* in their Bluetooth device list. If yours does, set the A15 to audio and your
+  phone to phone.
+- **If it keeps only one connected,** connect just the A15. Calls then ring on your phone's own
   speaker, so answer on speakerphone.
 
 After pairing both, test one call. Check that the music comes back through the A15 when it ends.
 
 ```
-Car charger ──► USB-C hub ◄── Carsifi ◄··(Bluetooth + Wi-Fi)··► Pixel 9
+Car charger ──► USB-C hub ◄── Carsifi ◄··(Bluetooth + Wi-Fi)··► your phone
                     │
                     ▼
                   A15 ··(Bluetooth audio)··► car stereo ──► speakers
@@ -174,10 +175,11 @@ Car charger ──► USB-C hub ◄── Carsifi ◄··(Bluetooth + Wi-Fi)··
 ### Wireless (no adapter)
 
 1. In the app: **Settings → Wireless Mode → Native**, transport **WiFi Direct**.
-2. Turn on Bluetooth on both phones and pair the Pixel with the A15.
-3. Android Auto starts on the A15 when the Pixel connects.
+2. Turn on Bluetooth on both phones and pair your phone with the A15 (see
+   [Your everyday phone](#your-everyday-phone) for where that is on your brand).
+3. Android Auto starts on the A15 when your phone connects.
 
-If it won't connect: on the Pixel, open Android Auto's settings, tap **Version** 10 times, then
+If it won't connect: on your phone, open Android Auto's settings, tap **Version** 10 times, then
 **⋮ → Start headunit server**. Put both phones on the same Wi-Fi or hotspot and tap the WiFi
 button in the app.
 
@@ -187,17 +189,83 @@ button in the app.
 2. Turn on **Detect plugged-in phones/AA dongles**.
 3. When Android asks which app should open the Carsifi, pick **Headunit Revived** and tick
    **Always**.
-4. On the Pixel, pair with the Carsifi as you would in a car.
+4. On your phone, pair with the Carsifi as you would in a car.
 
 This is the setup that works on the Pixel 4 XL in ats-headunit.
 
 ### Wired (USB cable)
 
-1. Plug the Pixel into the hub's USB-A port. Going through the hub makes the A15 the USB host, so
-   the Pixel is the phone that gets charged.
+1. Plug your phone into the hub's USB-A port. Going through the hub makes the A15 the USB host, so
+   your phone is the one that gets charged.
 2. When the A15 asks which app should open the phone, pick **Headunit Revived** and tick **Always**.
-3. If the Pixel asks what the USB connection is for, choose **Android Auto**.
+3. If your phone asks what the USB connection is for, choose **Android Auto**.
 4. The first time, allow the connection on both phones. After that it connects when plugged in.
+
+## Your everyday phone
+
+Any **Android phone with Android 10 or newer** works: Samsung, Google Pixel, Motorola, OnePlus,
+Xiaomi/Redmi/POCO, OPPO, realme, Sony, Nothing and others. Android Auto is built into Android 10
+and newer. On Android 9 or older, install **Android Auto** from the Play Store first.
+
+**iPhone:** iPhones don't run Android Auto, so the Carsifi and the steps above won't work with
+one. Open Headunit, which this app is built from, has *experimental* Apple CarPlay support. It's
+untested here; see the [upstream wiki](https://github.com/andreknieriem/open-headunit/wiki). An
+iPhone can still pair with the car for calls (see *Connect your phone to the car* below).
+
+### Where Bluetooth and Android Auto settings are
+
+Menus vary a little between Android versions. If you can't find something, use the search bar
+at the top of the phone's Settings app and type **Bluetooth** or **Android Auto**.
+
+| Phone brand | Bluetooth (to pair a new device) | Android Auto settings |
+|---|---|---|
+| **Samsung** | Settings → Connections → Bluetooth | Settings → Connected devices → Android Auto |
+| **Google Pixel** | Settings → Connected devices → Pair new device | Settings → Connected devices → Connection preferences → Android Auto |
+| **Motorola** | Settings → Connected devices → Pair new device | Settings → Connected devices → Connection preferences → Android Auto |
+| **OnePlus** | Settings → Bluetooth & device connection → Bluetooth → Pair new device | Settings → Bluetooth & device connection → Android Auto |
+| **Xiaomi, Redmi, POCO** | Settings → Bluetooth | Settings → Connection & sharing → Android Auto, or search Settings |
+| **OPPO, realme** | Settings → Bluetooth → Pair new device | Settings → Other wireless connections → Android Auto, or search Settings |
+| **Sony** | Settings → Device connection → Pair new device | Settings → Device connection → Connection preferences → Android Auto |
+| **Nothing** | Settings → Connected devices → Pair new device | Settings → Connected devices → Connection preferences → Android Auto |
+| **iPhone** (calls only) | Settings → Bluetooth | Not available |
+
+### Connect your phone to the A15
+
+Pick the same way you chose in [Install](#install):
+
+- **Carsifi:** with the Carsifi plugged into the hub, open **Bluetooth** on your phone and pair with
+  the device named **Carsifi** (or follow the Carsifi app's setup). Your phone then joins the
+  Carsifi's Wi-Fi by itself and Android Auto starts on the A15.
+- **Wireless, no adapter:** on the A15, open **Settings → Connections → Bluetooth**. On your phone,
+  open **Bluetooth** and pair with the A15 (it shows the A15's name, for example *Galaxy A15 5G*).
+  Accept the prompts on both phones, including any that ask to use Android Auto.
+- **USB cable:** plug your phone into the hub's USB-A port. If your phone asks what the USB
+  connection is for, choose **Android Auto**. Some phones (Xiaomi, OPPO, realme) ask "Charge only"
+  first: pull down the notification shade, tap the USB notification, and pick **File transfer**
+  or **Android Auto**.
+
+**If Android Auto drops or won't start on Xiaomi, Redmi, POCO, OPPO, realme or OnePlus:** these
+phones stop background apps aggressively. In **Settings → Apps → Android Auto**, allow
+**Autostart** (if shown) and set **Battery** to **Unrestricted** or **No restrictions**.
+
+**Developer menu (for the headunit server):** on any brand, open the Android Auto settings from
+the table, scroll to the bottom and tap **Version** 10 times. Then use **⋮ → Start headunit server**.
+
+### Connect your phone to the car
+
+This is for **phone calls**. Calls ring on your phone, not the A15, so pair your phone with the car
+too:
+
+1. On the car's stereo, start pairing (see the brand table in
+   [Bluetooth to the car stereo](#bluetooth-to-the-car-stereo)).
+2. On your phone, open **Bluetooth** (from the table above) and tap the car's name.
+3. Confirm the code on both screens, and allow contacts and call history if you want them on
+   the car's screen.
+4. If the car lets you choose what each device is for, set **your phone to phone/calls** and the
+   **A15 to audio/media**.
+
+If the car only keeps one device connected at a time, keep the A15 connected for sound and answer
+calls on your phone's speakerphone.
 
 ## Start screen
 
@@ -264,8 +332,8 @@ To undo: **Settings → Apps → Choose default apps → Home app**, and pick On
 - **Wired: nothing happens when plugged in:** try another cable (many are charge-only). Make sure
   the phone is in the hub's USB-A port rather than plugged straight into the A15, and check that
   **Settings → Connection mode** includes USB.
-- **Wired: the Pixel tries to charge the A15 instead:** this happens with a direct USB-C to USB-C
-  cable. Use the hub, or on the Pixel pick "USB controlled by: connected device".
+- **Wired: your phone tries to charge the A15 instead:** this happens with a direct USB-C to USB-C
+  cable. Use the hub, or on your phone pick "USB controlled by: connected device".
 - **Carsifi:** in the Carsifi app, try the other USB modes and turn off **Intercept AA protocol**.
 - **Stuck on "Android Auto is starting":** set the video codec to **H.264** in the app's settings.
 - **Wireless stopped working after an Android Auto update:** Android Auto 17.4 and newer broke the

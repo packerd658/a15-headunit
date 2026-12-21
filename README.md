@@ -4,6 +4,10 @@ Turns a **Galaxy A15 5G** into an **Android Auto screen for a car that doesn't h
 Your everyday phone (for example a Pixel 9) runs Android Auto, and the A15 shows it. You can
 connect them **wirelessly**, through a **Carsifi adapter**, or with a **USB cable**.
 
+**Raspberry Pi 4:** the same apps should also run on a Pi 4 with Android and a 10" touchscreen (not
+tested yet). See
+[docs/raspberry-pi-4.md](docs/raspberry-pi-4.md).
+
 This repo is a copy of [ats-headunit](https://github.com/packerd658/ats-headunit) with the
 American Truck Simulator parts taken out. ats-headunit is a copy of
 [Open Headunit](https://github.com/andreknieriem/open-headunit) (formerly Headunit Revived) by

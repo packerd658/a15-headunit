@@ -1,6 +1,7 @@
 // Case for a Raspberry Pi 4 + 52Pi 7" HDMI touchscreen (1024x600)
 // Two printed parts: the back shell (holds the Pi and cables) and the front bezel
-// (clamps the screen into the shell and covers its edges). Four M3 screws hold them together.
+// (clamps the screen into the shell and covers its edges). The bezel snaps on with eight
+// flexible clips (or set snap=false to use four M3 screws instead).
 //
 // Every size below is a setting. The screen sizes come from a retailer listing, so
 // MEASURE YOUR SCREEN WITH CALIPERS and change them before printing.
@@ -28,7 +29,19 @@ behind  = 34;     // room behind the screen for the Pi, cables and USB devices
 bez_t   = 2.5;    // front bezel thickness
 r       = 4;      // outer corner radius
 
-/* [Screws] */
+/* [Snap fit] */
+snap      = true;  // false = four M3 corner screws instead of clips
+clip_w    = 10;    // clip width
+clip_t    = 1.6;   // clip arm thickness (thicker = stiffer)
+clip_len  = 18;    // arm length below the shell's top edge
+hook_at   = 15;    // depth of the hook's flat top below the shell's top edge
+hook      = 0.9;   // how far the hook sticks out
+ch_d      = 2.6;   // depth of the channel the arm slides down, cut into the wall
+arm_gap   = 0.8;   // gap between the arm and the inner wall face (room to flex)
+// clip positions: [wall, offset from the middle of that wall]
+clip_spots = [["L",-25],["L",25],["R",-25],["R",25],["B",-45],["B",45],["T",-45],["T",45]];
+
+/* [Screws (only when snap=false)] */
 screw_pilot = 2.6;   // M3 self-tapping pilot hole in the shell
 screw_clear = 3.4;   // M3 clearance hole in the bezel
 screw_head  = 6.4;   // countersink diameter
@@ -73,6 +86,40 @@ module slot(len, wid, h) {   // rounded slot along X
     hull() { cylinder(d=wid, h=h); translate([len,0,0]) cylinder(d=wid, h=h); }
 }
 
+// Clips are drawn in a local frame: x=0 is the inner face of the wall, +x points into the
+// case, z=0 is the shell's top edge, and the clip hangs down (-z).
+module at_clip(spot) {
+    side = spot[0]; o = spot[1];
+    if (side == "L") translate([wall, out_h/2 + o, shell_h]) children();
+    if (side == "R") translate([wall + in_w, out_h/2 + o, shell_h]) rotate([0,0,180]) children();
+    if (side == "B") translate([out_w/2 + o, wall, shell_h]) rotate([0,0,90]) children();
+    if (side == "T") translate([out_w/2 + o, wall + in_h, shell_h]) rotate([0,0,-90]) children();
+}
+
+module clip_arm() {   // part of the bezel
+    x0 = -arm_gap - clip_t;
+    translate([x0, -clip_w/2, -clip_len]) cube([clip_t, clip_w, clip_len + bez_t/2]);
+    // hook: flat top at -hook_at, ramp down to the tip
+    translate([0, clip_w/2, 0]) rotate([90,0,0]) linear_extrude(clip_w)
+        polygon([[x0 + 0.01, -hook_at], [x0 - hook, -hook_at], [x0 - hook, -hook_at - 0.6], [x0 + 0.01, -clip_len]]);
+    // small gusset at the root
+    translate([0, clip_w/2, 0]) rotate([90,0,0]) linear_extrude(clip_w)
+        polygon([[x0 + clip_t - 0.01, 0.01], [x0 + clip_t + 0.8, 0.01], [x0 + clip_t - 0.01, -0.8]]);
+}
+
+module clip_cut() {   // cut from the shell
+    cw = clip_w + 1;
+    // channel the arm slides down, with a chamfered lead-in at the top
+    translate([-ch_d, -cw/2, -clip_len - 1]) cube([ch_d + 0.01, cw, clip_len + 2]);
+    hull() {
+        translate([-ch_d - 1, -cw/2, -0.01]) cube([ch_d + 1, cw, 0.02 + 1]);
+        translate([-ch_d, -cw/2, -1]) cube([ch_d, cw, 0.01]);
+    }
+    // catch window right through the wall: the hook snaps into it, and you push the hook in
+    // through it with a small screwdriver to release the bezel
+    translate([-wall - 1, -cw/2, -clip_len - 1]) cube([wall + 1.01, cw, clip_len + 1 - (hook_at - 0.1)]);
+}
+
 module shell() {
     difference() {
         union() {
@@ -96,8 +143,10 @@ module shell() {
             // Tripod nut boss
             if (tripod_nut) translate([wall + in_w*tripod_x_frac, out_h/2, 0]) cylinder(d=18, h=floor_t + 8);
         }
+        // Snap-fit channels and catch windows
+        if (snap) for (c = clip_spots) at_clip(c) clip_cut();
         // Corner screw holes
-        for (p = corner_pts) translate([p[0], p[1], shell_h - screw_depth]) cylinder(d=screw_pilot, h=screw_depth + 1);
+        if (!snap) for (p = corner_pts) translate([p[0], p[1], shell_h - screw_depth]) cylinder(d=screw_pilot, h=screw_depth + 1);
         // Pi standoff pilot holes
         for (p = pi_holes_std) translate([pi_hole(p)[0], pi_hole(p)[1], floor_t]) cylinder(d=pi_pilot, h=standoff_h + 1);
         // Tripod: 1/4-20 bolt hole and hex nut pocket (nut goes in from inside)
@@ -115,21 +164,27 @@ module shell() {
         for (i = [0:9]) translate([pi_x0 + 12 + i*6.5, pi_y0 + 12, -1]) rotate([0,0,90]) slot(32, 3, floor_t + 2);
         // Vents in the top wall (hot air out) and bottom wall (cool air in), right side
         for (i = [0:11]) for (y = [-1, out_h - wall - 1])
-            translate([wall + in_w - 12 - i*7, y, floor_t + 8]) cube([3, wall + 2, behind - 16]);
+            translate([wall + in_w - 12 - i*7, y, floor_t + 8]) cube([3, wall + 2, behind - 24]);
     }
 }
 
-module bezel() {
+// Bezel as it sits on the shell: back face at z=shell_h, front face on top, clips hanging down.
+module bezel_in_place() {
     difference() {
-        rounded_box(out_w, out_h, bez_t, r);
-        translate([out_w/2 - win_w/2 + win_dx, out_h/2 - win_h/2 + win_dy, -1]) cube([win_w, win_h, bez_t + 2]);
-        for (p = corner_pts) translate([p[0], p[1], -1]) {
+        translate([0, 0, shell_h]) rounded_box(out_w, out_h, bez_t, r);
+        translate([out_w/2 - win_w/2 + win_dx, out_h/2 - win_h/2 + win_dy, shell_h - 1]) cube([win_w, win_h, bez_t + 2]);
+        if (!snap) for (p = corner_pts) translate([p[0], p[1], shell_h - 1]) {
             cylinder(d=screw_clear, h=bez_t + 2);
-            // countersink on the front face (z=0 is the front; print this face down)
-            translate([0,0,1]) cylinder(d1=screw_head, d2=screw_clear, h=(screw_head-screw_clear)/2);
+            // countersink on the front face
+            translate([0, 0, bez_t + 1 - (screw_head-screw_clear)/2 + 0.01])
+                cylinder(d1=screw_clear, d2=screw_head, h=(screw_head-screw_clear)/2);
         }
     }
+    if (snap) for (c = clip_spots) at_clip(c) clip_arm();
 }
+
+// For printing: front face down at z=0, clips pointing up
+module bezel() { translate([0, 0, shell_h + bez_t]) mirror([0,0,1]) bezel_in_place(); }
 
 // Rough screen and Pi stand-ins for the assembly preview
 module screen_dummy() {
@@ -145,10 +200,10 @@ module pi_dummy() {
 }
 
 if (part == "shell") shell();
-else if (part == "bezel") mirror([0,0,0]) bezel();
+else if (part == "bezel") bezel();
 else {
     color("#555") shell();
     screen_dummy();
     pi_dummy();
-    color("#777", 0.9) translate([0, 0, shell_h + 0.01]) mirror([0,0,1]) translate([0,0,-bez_t]) bezel();
+    color("#777", 0.9) bezel_in_place();
 }

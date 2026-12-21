@@ -9,11 +9,13 @@ version has **not been printed or test-fitted yet**.
 | --- | --- |
 | ![Shell](img/shell.png) | ![Back](img/shell-back.png) |
 
+![Bezel with its snap clips (print side up)](img/bezel.png)
+
 - **Shell** ([shell.stl](shell.stl)): the back box. The Pi screws onto four standoffs on the back
   panel. The screen rests on four corner ledges.
 - **Bezel** ([bezel.stl](bezel.stl)): the front frame. It clamps the screen in place and covers its
-  edges, so the glass edges are not exposed. Four M3 screws go through the bezel into the shell's
-  corners.
+  edges, so the glass edges are not exposed. It **snaps on**: eight flexible clips on its back
+  slide down channels in the shell walls and hook into small windows in the walls. No screws.
 - **Source** ([pi-screen-case.scad](pi-screen-case.scad)): an OpenSCAD model where every size is a
   setting.
 
@@ -33,6 +35,17 @@ manufacturer. Measure yours with calipers, then change these settings at the top
 | `win_dx`, `win_dy` | Move the window if the picture isn't centred on the glass |
 | `behind` | Room behind the screen. Raise it if your cables or adapters don't fit |
 
+### Snap-fit settings
+
+| Setting | Default | Change it if |
+| --- | --- | --- |
+| `hook` | 0.9 mm | The bezel pops off too easily (raise to 1.1) or is too hard to snap on (lower to 0.7) |
+| `clip_t` | 1.6 mm | Clips snap off (raise to 1.8–2.0) or are too stiff to push in (lower to 1.4) |
+| `hook_at` | 15 mm | The bezel is loose up and down: lower it by 0.2 mm |
+| `snap` | true | Set to `false` to go back to four M3 corner screws |
+
+The clips are spread so none sit over the screen's corner ledges, vents or cable exits.
+
 To re-export after changing settings (OpenSCAD is free from openscad.org):
 
 ```
@@ -43,20 +56,27 @@ openscad -D 'part="bezel"' -o bezel.stl pi-screen-case.scad
 Or open the .scad file in OpenSCAD, set `part` in the Customizer, render (F6) and export STL.
 
 **Tip:** print only the bezel first (it's quick) and hold it over the screen to check the window
-and outside size before you print the shell.
+and outside size before you print the shell. To test the snap fit cheaply, cut a corner of the
+shell in your slicer (or print just one wall) and try a clip in it.
 
 ## Print settings
 
 | | Shell | Bezel |
 | --- | --- | --- |
-| Orientation | Back panel down on the bed (open side up) | Front face down on the bed |
+| Orientation | Back panel down on the bed (open side up) | Front face down on the bed, clips pointing up |
 | Supports | Not needed | Not needed |
 | Layer height | 0.2 mm | 0.2 mm |
 | Walls / perimeters | 3 or more | 3 or more |
-| Infill | 20–30% | 30% |
+| Infill | 20–30% | 30% (the clips are solid walls anyway) |
 
 **Material:** use **PETG or ASA**, not PLA. A car interior in the sun can pass 60 °C, which softens
-PLA and warps the case.
+PLA and warps the case. PETG is also better for the clips: it bends instead of snapping. PLA clips
+are brittle and may break the first time.
+
+The clips print standing up, so they bend across the layer lines, which is their weakest
+direction. Print a little hotter than usual (for example 240–250 °C for PETG) and slowly for good
+layer bonding. If a clip breaks, the bezel still holds with the rest, or reprint the bezel: it's
+the quick part.
 
 The bed must fit about 180 × 115 mm. The shell takes a few hours to print.
 
@@ -64,7 +84,6 @@ The bed must fit about 180 × 115 mm. The shell takes a few hours to print.
 
 | Part | Qty | Used for |
 | --- | --- | --- |
-| M3 × 10 mm countersunk self-tapping screws | 4 | Bezel to shell |
 | M2.5 × 6 mm self-tapping screws | 4 | Pi to the standoffs |
 | 1/4-20 hex nut | 1 | Optional tripod/phone-mount thread on the back |
 | Thin foam tape | some | Optional: stops the screen rattling |
@@ -81,8 +100,12 @@ The bed must fit about 180 × 115 mm. The shell takes a few hours to print.
    (Carsifi, GPS, mic). Route the car power lead and anything that goes outside through the two
    cable exits on the left of the top and bottom walls.
 4. **Screen:** lay the screen face up on the corner ledges. Add foam tape on the ledges if it moves.
-5. **Bezel:** put the bezel on and screw it down with the four M3 screws. Don't overtighten: the
-   plastic threads strip easily.
+5. **Bezel:** line the clips up with the channels in the shell walls and press the bezel straight
+   down, all round the edges, until all eight clips click into their windows.
+
+**To open it:** push a small flat screwdriver into one of the little windows on the outside of the
+walls to press that hook in, and lift that side of the bezel a little. Do the same with the clip
+next to it, then work your way round. Don't pry the bezel off by force or the clips will break.
 
 ## Heat
 

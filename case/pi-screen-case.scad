@@ -39,7 +39,7 @@ hook      = 0.9;   // how far the hook sticks out
 ch_d      = 2.6;   // depth of the channel the arm slides down, cut into the wall
 arm_gap   = 0.8;   // gap between the arm and the inner wall face (room to flex)
 // clip positions: [wall, offset from the middle of that wall]
-clip_spots = [["L",-25],["L",25],["R",-25],["R",25],["B",-45],["B",45],["T",-45],["T",45]];
+// (with the fan on, the top wall's right-hand clip moves left to make room for it)
 
 /* [Screws (only when snap=false)] */
 screw_pilot = 2.6;   // M3 self-tapping pilot hole in the shell
@@ -54,6 +54,13 @@ standoff_d = 6;
 pi_pilot   = 2.2;    // M2.5 self-tapping pilot
 pi_gap_sd  = 4;      // gap between the Pi's microSD end and the right wall
 pi_gap_bot = 4;      // gap between the Pi's GPIO edge and the bottom wall
+
+/* [Fan] */
+fan       = true;   // exhaust fan in the top wall, over the Pi
+fan_size  = 30;     // 25, 30 or 40 (mm). 40 only fits if you raise `behind`
+fan_t     = 10;     // fan thickness (7 or 10 are common): only used for the preview and the room check
+fan_z0    = 3.5;    // height of the fan's lower edge above the outside bottom of the back panel
+fan_x_off = 0;      // move the fan left (-) or right (+) from its spot over the Pi's processor
 
 /* [Mount] */
 tripod_nut = true;   // 1/4-20 nut trap on the back for a phone/camera mount
@@ -75,6 +82,19 @@ pi_x0 = wall + in_w - pi_gap_sd - pi_w;
 pi_y0 = wall + pi_gap_bot;
 pi_holes_std = [[3.5,3.5],[61.5,3.5],[3.5,52.5],[61.5,52.5]];
 function pi_hole(p) = [pi_x0 + pi_w - p[0], pi_y0 + pi_h - p[1]];
+
+// Fan: hole spacing and grille for common sizes
+fan_hole_sp = fan_size == 25 ? 20 : fan_size == 40 ? 32 : 24;
+fan_hole_d  = 3.3;   // fits M3 or M2.5
+// The Pi 4's processor is roughly 30 mm from the board's GPIO-end edge (estimate);
+// with the Pi turned round that puts it here:
+fan_cx = pi_x0 + pi_w - 30 + fan_x_off;
+fan_cz = fan_z0 + fan_size/2;
+assert(!fan || fan_z0 + fan_size <= floor_t + behind - 1, "Fan doesn't fit under the screen: make it smaller or raise `behind`");
+
+clip_spots = fan
+    ? [["L",-25],["L",25],["R",-25],["R",25],["B",-45],["B",45],["T",-45],["T",8]]
+    : [["L",-25],["L",25],["R",-25],["R",25],["B",-45],["B",45],["T",-45],["T",45]];
 
 corner_pts = [[r+0.5, r+0.5], [out_w-r-0.5, r+0.5], [r+0.5, out_h-r-0.5], [out_w-r-0.5, out_h-r-0.5]];
 
@@ -162,8 +182,19 @@ module shell() {
             cube([22, wall + 2, 12]);
         // Vents in the back panel over the Pi
         for (i = [0:9]) translate([pi_x0 + 12 + i*6.5, pi_y0 + 12, -1]) rotate([0,0,90]) slot(32, 3, floor_t + 2);
-        // Vents in the top wall (hot air out) and bottom wall (cool air in), right side
-        for (i = [0:11]) for (y = [-1, out_h - wall - 1])
+        // Fan in the top wall: grille, screw holes (counterbored from outside so short screws reach)
+        if (fan) translate([fan_cx, out_h, fan_cz]) rotate([90,0,0]) {
+            intersection() {
+                translate([0,0,-1]) cylinder(d=fan_size - 3, h=wall + 2);
+                for (i = [-6:6]) translate([i*4.5 - 1.25, -fan_size/2, -1]) cube([2.5, fan_size, wall + 2]);
+            }
+            for (a = [-1,1], b = [-1,1]) translate([a*fan_hole_sp/2, b*fan_hole_sp/2, -1]) {
+                cylinder(d=fan_hole_d, h=wall + 2);
+                cylinder(d=6.2, h=1 + wall - 3);   // leaves 3 mm of wall under the screw head
+            }
+        }
+        // Vents in the top wall (hot air out, unless the fan does that) and bottom wall (cool air in)
+        for (i = [0:11]) for (y = fan ? [-1] : [-1, out_h - wall - 1])
             translate([wall + in_w - 12 - i*7, y, floor_t + 8]) cube([3, wall + 2, behind - 24]);
     }
 }
@@ -192,6 +223,9 @@ module screen_dummy() {
     translate([out_w/2 - win_w/2 + win_dx + 1, out_h/2 - win_h/2 + win_dy + 1, floor_t + behind + scr_t - 0.2])
         color("#2b6cb0") cube([win_w - 2, win_h - 2, 0.3]);
 }
+module fan_dummy() {
+    if (fan) translate([fan_cx - fan_size/2, wall + in_h - fan_t, fan_z0]) color("#333") cube([fan_size, fan_t, fan_size]);
+}
 module pi_dummy() {
     translate([pi_x0, pi_y0, floor_t + standoff_h]) {
         color("green") cube([pi_w, pi_h, 1.6]);
@@ -205,5 +239,6 @@ else {
     color("#555") shell();
     screen_dummy();
     pi_dummy();
+    fan_dummy();
     color("#777", 0.9) bezel_in_place();
 }

@@ -11,6 +11,8 @@ version has **not been printed or test-fitted yet**.
 
 ![Bezel with its snap clips (print side up)](img/bezel.png)
 
+![Fan grille in the top wall](img/shell-fan.png)
+
 - **Shell** ([shell.stl](shell.stl)): the back box. The Pi screws onto four standoffs on the back
   panel. The screen rests on four corner ledges.
 - **Bezel** ([bezel.stl](bezel.stl)): the front frame. It clamps the screen in place and covers its
@@ -43,6 +45,14 @@ manufacturer. Measure yours with calipers, then change these settings at the top
 | `clip_t` | 1.6 mm | Clips snap off (raise to 1.8–2.0) or are too stiff to push in (lower to 1.4) |
 | `hook_at` | 15 mm | The bezel is loose up and down: lower it by 0.2 mm |
 | `snap` | true | Set to `false` to go back to four M3 corner screws |
+
+### Fan settings
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `fan` | true | Set to `false` for no fan: the top wall gets plain vents instead |
+| `fan_size` | 30 | 25, 30 or 40 mm. A 40 mm fan only fits if you raise `behind` (the model tells you) |
+| `fan_x_off` | 0 | Moves the fan left (-) or right (+) along the top wall |
 
 The clips are spread so none sit over the screen's corner ledges, vents or cable exits.
 
@@ -86,6 +96,8 @@ The bed must fit about 180 × 115 mm. The shell takes a few hours to print.
 | --- | --- | --- |
 | M2.5 × 6 mm self-tapping screws | 4 | Pi to the standoffs |
 | 1/4-20 hex nut | 1 | Optional tripod/phone-mount thread on the back |
+| 30 mm 5 V fan (30 × 30 × 7 or 30 × 30 × 10, two-wire) | 1 | Exhaust fan in the top wall |
+| M3 (or M2.5) × 12 mm screws with nuts, or the fan's own self-tapping screws | 4 | Fan to the top wall |
 | Thin foam tape | some | Optional: stops the screen rattling |
 | Short flexible micro-HDMI to HDMI cable, or right-angle adapters | 1 | The rigid adapter that comes with the screen may not fit |
 
@@ -96,11 +108,17 @@ The bed must fit about 180 × 115 mm. The shell takes a few hours to print.
 2. **Pi:** put the microSD card in. Screw the Pi onto the standoffs with the **microSD end toward
    the right wall** (seen from the front), so the card can come out through the slot in that wall.
    The USB ports face into the case.
-3. **Cables:** plug in the HDMI cable, the screen's USB power/touch lead, and your USB devices
+3. **Fan:** hold the fan against the inside of the top wall, over the grille, so it **blows out**
+   of the case. On most fans the air comes out of the side with the sticker and the motor struts,
+   so the sticker faces the wall. Screw it on from outside: the screw heads sit in the
+   counterbores. Plug its red wire into the Pi's GPIO **pin 4 (5 V)** and black into **pin 6
+   (ground)**: the two outer pins at the power-socket end of the header. The fan then runs whenever
+   the Pi is on.
+4. **Cables:** plug in the HDMI cable, the screen's USB power/touch lead, and your USB devices
    (Carsifi, GPS, mic). Route the car power lead and anything that goes outside through the two
    cable exits on the left of the top and bottom walls.
-4. **Screen:** lay the screen face up on the corner ledges. Add foam tape on the ledges if it moves.
-5. **Bezel:** line the clips up with the channels in the shell walls and press the bezel straight
+5. **Screen:** lay the screen face up on the corner ledges. Add foam tape on the ledges if it moves.
+6. **Bezel:** line the clips up with the channels in the shell walls and press the bezel straight
    down, all round the edges, until all eight clips click into their windows.
 
 **To open it:** push a small flat screwdriver into one of the little windows on the outside of the
@@ -109,9 +127,16 @@ next to it, then work your way round. Don't pry the bezel off by force or the cl
 
 ## Heat
 
-The back vents sit over the Pi, and the top and bottom walls have vents too. Fit a heatsink on the
-Pi. If it still throttles in summer, add a small 5 V 30 mm fan and don't leave the case in direct
-sun behind the windshield when parked.
+The fan in the top wall pulls air in through the bottom-wall vents and the back vents, over the
+Pi, and pushes it out of the top, where hot air wants to go anyway. Mount the case the right way
+up (fan on top) for this to work. Also fit a heatsink on the Pi's processor, and don't leave the
+case in direct sun behind the windshield when parked.
+
+The fan sits over where the Pi's processor should be, but that position is an estimate. If your
+fan isn't over it, move the fan with `fan_x_off`.
+
+A small fan on 5 V is audible in a quiet car. If it bothers you, use a 10 mm thick fan (quieter
+than 7 mm ones at the same airflow) or a 5 V fan sold as "silent".
 
 ## Mounting
 

@@ -41,7 +41,7 @@ is built from.
 1. Install A15 Head Unit from [`apk/A15-HeadUnit.apk`](../apk/A15-HeadUnit.apk). Its setup and the
    ways to connect your phone (wireless, Carsifi, USB cable) are in the [main README](../README.md).
    Where to find Bluetooth and Android Auto settings on Samsung, Pixel, Motorola, OnePlus, Xiaomi
-   and other brands is in its [Your everyday phone](../README.md#your-everyday-phone) section.
+   and other brands is in [Your everyday phone](#your-everyday-phone) below.
 2. Optional: in the dashboard's Settings, turn on **Open Android Auto instead of this dashboard**.
    Then the A15 goes straight to Android Auto when the car connects.
 
@@ -50,6 +50,72 @@ button that opens this app. This app's *Android Auto* tile goes back to A15 Head
 
 A15 Head Unit uses the same Android package name as Open Headunit and
 [ats-headunit](https://github.com/packerd658/ats-headunit), so only one of the three can be installed at a time.
+
+## Your everyday phone
+
+Any **Android phone with Android 10 or newer** works: Samsung, Google Pixel, Motorola, OnePlus,
+Xiaomi/Redmi/POCO, OPPO, realme, Sony, Nothing and others. Android Auto is built into Android 10
+and newer. On Android 9 or older, install **Android Auto** from the Play Store first.
+
+**iPhone:** iPhones don't run Android Auto, so the Carsifi and the steps above won't work with
+one. Open Headunit, which this app is built from, has *experimental* Apple CarPlay support. It's
+untested here; see the [upstream wiki](https://github.com/andreknieriem/open-headunit/wiki). An
+iPhone can still pair with the car for calls (see *Connect your phone to the car* below).
+
+### Where Bluetooth and Android Auto settings are
+
+Menus vary a little between Android versions. If you can't find something, use the search bar
+at the top of the phone's Settings app and type **Bluetooth** or **Android Auto**.
+
+| Phone brand | Bluetooth (to pair a new device) | Android Auto settings |
+|---|---|---|
+| **Samsung** | Settings → Connections → Bluetooth | Settings → Connected devices → Android Auto |
+| **Google Pixel** | Settings → Connected devices → Pair new device | Settings → Connected devices → Connection preferences → Android Auto |
+| **Motorola** | Settings → Connected devices → Pair new device | Settings → Connected devices → Connection preferences → Android Auto |
+| **OnePlus** | Settings → Bluetooth & device connection → Bluetooth → Pair new device | Settings → Bluetooth & device connection → Android Auto |
+| **Xiaomi, Redmi, POCO** | Settings → Bluetooth | Settings → Connection & sharing → Android Auto, or search Settings |
+| **OPPO, realme** | Settings → Bluetooth → Pair new device | Settings → Other wireless connections → Android Auto, or search Settings |
+| **Sony** | Settings → Device connection → Pair new device | Settings → Device connection → Connection preferences → Android Auto |
+| **Nothing** | Settings → Connected devices → Pair new device | Settings → Connected devices → Connection preferences → Android Auto |
+| **iPhone** (calls only) | Settings → Bluetooth | Not available |
+
+### Connect your phone to the A15
+
+Pick the same way you chose in the main README's [Install](../README.md#install):
+
+- **Carsifi:** with the Carsifi plugged into the hub, open **Bluetooth** on your phone and pair with
+  the device named **Carsifi** (or follow the Carsifi app's setup). Your phone then joins the
+  Carsifi's Wi-Fi by itself and Android Auto starts on the A15.
+- **Wireless, no adapter:** on the A15, open **Settings → Connections → Bluetooth**. On your phone,
+  open **Bluetooth** and pair with the A15 (it shows the A15's name, for example *Galaxy A15 5G*).
+  Accept the prompts on both phones, including any that ask to use Android Auto.
+- **USB cable:** plug your phone into the hub's USB-A port. If your phone asks what the USB
+  connection is for, choose **Android Auto**. Some phones (Xiaomi, OPPO, realme) ask "Charge only"
+  first: pull down the notification shade, tap the USB notification, and pick **File transfer**
+  or **Android Auto**.
+
+**If Android Auto drops or won't start on Xiaomi, Redmi, POCO, OPPO, realme or OnePlus:** these
+phones stop background apps aggressively. In **Settings → Apps → Android Auto**, allow
+**Autostart** (if shown) and set **Battery** to **Unrestricted** or **No restrictions**.
+
+**Developer menu (for the headunit server):** on any brand, open the Android Auto settings from
+the table, scroll to the bottom and tap **Version** 10 times. Then use **⋮ → Start headunit server**.
+
+### Connect your phone to the car
+
+This is for **phone calls**. Calls ring on your phone, not the A15, so pair your phone with the car
+too:
+
+1. On the car's stereo, start pairing (see the brand table in
+   [Sound over Bluetooth](#sound-over-bluetooth)).
+2. On your phone, open **Bluetooth** (from the table above) and tap the car's name.
+3. Confirm the code on both screens, and allow contacts and call history if you want them on
+   the car's screen.
+4. If the car lets you choose what each device is for, set **your phone to phone/calls** and the
+   **A15 to audio/media**.
+
+If the car only keeps one device connected at a time, keep the A15 connected for sound and answer
+calls on your phone's speakerphone.
 
 ## Hardware
 
@@ -100,8 +166,7 @@ steering wheel and say **"Pair phone"**. The car's manual has the exact steps un
 
 **Phone calls:** if your everyday phone is a different phone, calls ring on it, not the A15. To
 hear calls through the car too, pair your phone with the car as well (steps for each phone brand
-are in the main README's
-[Connect your phone to the car](../README.md#connect-your-phone-to-the-car)):
+are in [Connect your phone to the car](#connect-your-phone-to-the-car)):
 
 - **If the car keeps both phones connected at once,** you're set. Calls go through your phone, and
   music and directions go through the A15. Many newer cars let you set each device to *phone only*
